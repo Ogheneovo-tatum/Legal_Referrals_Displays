@@ -51,87 +51,90 @@ class _AnimatedContainerScreenState extends State<AnimatedContainerScreen> {
                 ),
               ],
             ),
-            child: Column(
-              mainAxisAlignment:
-              MainAxisAlignment.center,
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: Column(
+                mainAxisAlignment:
+                MainAxisAlignment.center,
+                crossAxisAlignment:
+                CrossAxisAlignment.start,
 
-              children: [
-                Row(
-                  children: [
-                    const Expanded(
-                        child: Text(
-                          'Savings goal',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                    ),
-                    Icon(
-                      isExpanded
-                      ?Icons.keyboard_arrow_up
-                          :Icons.keyboard_arrow_down,
-                      color: Colors.white,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-
-                const Text(
-                  'Emergency fund',
-                  style: TextStyle(
-                    color: Colors.white70,
-                  ),
-                ),
-                const  SizedBox(height: 6),
-
-                const Text(
-                  '₦250,000 saved',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                if(isExpanded) ...[
-                  const SizedBox(height: 14),
-
-                  const Divider(
-                    color: Colors.white30,
-                  ),
-                  const Row(
-                    mainAxisAlignment:
-                    MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        'Target amount',
-                        style: TextStyle(
-                          color: Colors.white70,
-                        ),
+                      const Expanded(
+                          child: Text(
+                            'Savings goal',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                       ),
-                      Text(
-                        '₦500,000',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      Icon(
+                        isExpanded
+                        ?Icons.keyboard_arrow_up
+                            :Icons.keyboard_arrow_down,
+                        color: Colors.white,
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
 
                   const Text(
-                    'Tap the card to collapse',
+                    'Emergency fund',
                     style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 12,
                     ),
                   ),
+                  const  SizedBox(height: 6),
+
+                  const Text(
+                    '₦250,000 saved',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if(isExpanded) ...[
+                    const SizedBox(height: 14),
+
+                    const Divider(
+                      color: Colors.white30,
+                    ),
+                    const Row(
+                      mainAxisAlignment:
+                      MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Target amount',
+                          style: TextStyle(
+                            color: Colors.white70,
+                          ),
+                        ),
+                        Text(
+                          '₦500,000',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+
+                    const Text(
+                      'Tap the card to collapse',
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
