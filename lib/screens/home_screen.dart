@@ -10,6 +10,7 @@ import 'layout_builder_screen.dart';
 import 'refresh_indicator_screen.dart';
 import 'dismissible_screen.dart';
 import 'reorderable_screen.dart';
+import 'animated_container_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -112,6 +113,14 @@ class HomeScreen extends StatelessWidget {
             subtitle: const Text('Drag to rearrange services'),
             trailing: const Icon(Icons.arrow_forward_ios),
             onTap: () => openScreen(context, const ReorderableScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.animation),
+            title: const Text('AnimatedContainerWidget'),
+            subtitle: const Text('Create animated banking cards'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () => openScreen(context, const AnimatedContainerScreen(),
+            ),
           ),
         ],
       ),
