@@ -34,7 +34,7 @@ class _AnimatedOpacityScreenState extends State<AnimatedOpacityScreen> {
             ElevatedButton(
                 onPressed: () {
                   setState(() {
-                    showConfirmation =! showConfirmation;
+                    showConfirmation = !showConfirmation;
                                     });
                 },
               child: Text(
@@ -43,8 +43,9 @@ class _AnimatedOpacityScreenState extends State<AnimatedOpacityScreen> {
             ),
             const SizedBox( height: 25),
 
-            AnimatedOpacity(opacity: showConfirmation ? 1.0 : 0.0,
-            duration: const Duration(milliseconds: 700),
+            AnimatedOpacity(
+              opacity: showConfirmation ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 700),
               curve: Curves.easeInOut,
               child: Container(
                 width: double.infinity,
