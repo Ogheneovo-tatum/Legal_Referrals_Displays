@@ -11,6 +11,7 @@ import 'refresh_indicator_screen.dart';
 import 'dismissible_screen.dart';
 import 'reorderable_screen.dart';
 import 'animated_container_screen.dart';
+import 'animated_opacity_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -120,6 +121,14 @@ class HomeScreen extends StatelessWidget {
             subtitle: const Text('Create animated banking cards'),
             trailing: const Icon(Icons.arrow_forward_ios),
             onTap: () => openScreen(context, const AnimatedContainerScreen(),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.opacity),
+            title: const Text('animatedOpacity Widget'),
+            subtitle: const Text('Create fade-in and fade-out effects'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () => openScreen(context, const AnimatedOpacityScreen()
             ),
           ),
         ],
