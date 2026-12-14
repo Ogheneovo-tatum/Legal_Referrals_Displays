@@ -30,6 +30,59 @@ class _AnimatedOpacityScreenState extends State<AnimatedOpacityScreen> {
             ),
 
             const SizedBox(height: 25),
+
+            ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    showConfirmation =! showConfirmation;
+                                    });
+                },
+              child: Text(
+                showConfirmation ? 'Hide confirmation' : 'show confirmation',
+              ),
+            ),
+            const SizedBox( height: 25),
+
+            AnimatedOpacity(opacity: showConfirmation ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 700),
+              curve: Curves.easeInOut,
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.green.shade50,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: Colors.green.shade300,
+                  ),
+                ),
+                child: const Column(
+                  children: [
+                    Icon(Icons.check_circle,
+                    color: Colors.green,
+                    size: 55,
+                    ),
+
+                    SizedBox( height: 12),
+
+                    Text('Transfer Successful!',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color:Colors.green,
+                    ),
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Text('₦25,000 has been transferred successfully.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
         ),
