@@ -61,6 +61,49 @@ class _AnimatedSwitcherScreenState extends State<AnimatedSwitcherScreen> {
   @override
   Widget build(BuildContext context) {
    return Scaffold(
+     appBar: AppBar(
+       title: const  Text('AnimatedSwitcher Widget'),
+       backgroundColor: Colors.blue,
+       foregroundColor: Colors.white,
+     ),
+     body: Padding(
+         padding: const EdgeInsets.all(20),
+     child: Column(
+       mainAxisAlignment: MainAxisAlignment.center,
+       crossAxisAlignment: CrossAxisAlignment.stretch,
+       children: [
+         const Text('Transaction Status',
+         textAlign: TextAlign.center,
+           style: TextStyle(
+             fontSize: 23,
+             fontWeight: FontWeight.bold,
+           ),
+         ),
+         const SizedBox(height: 25),
+
+         AnimatedSwitcher(
+             duration:const Duration(milliseconds: 600),
+           switchInCurve: Curves.easeOut,
+           switchOutCurve: Curves.easeIn,
+           child: buildStatusCard(),
+         ),
+
+         const SizedBox(height: 25),
+
+         ElevatedButton(
+           onPressed: () {
+             setState((){
+               isSuccessful = !isSuccessful;
+             });
+           },
+           child: Text(
+             isSuccessful ? 'Show Pending Status'
+                 : 'Show Successful Status',
+           ),
+         ),
+       ],
+     ),
+     ),
 
    );
 

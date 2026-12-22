@@ -12,6 +12,7 @@ import 'dismissible_screen.dart';
 import 'reorderable_screen.dart';
 import 'animated_container_screen.dart';
 import 'animated_opacity_screen.dart';
+import 'animated_switcher_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -129,6 +130,15 @@ class HomeScreen extends StatelessWidget {
             subtitle: const Text('Create fade-in and fade-out effects'),
             trailing: const Icon(Icons.arrow_forward_ios),
             onTap: () => openScreen(context, const AnimatedOpacityScreen()
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.swap_horiz),
+            title: const Text('AnimatedSwitcher Widget'),
+            subtitle: const Text('Animate between different widgets'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () =>  openScreen(context,
+              const AnimatedSwitcherScreen(),
             ),
           ),
         ],
