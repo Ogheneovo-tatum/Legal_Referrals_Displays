@@ -35,6 +35,7 @@ class HeroScreen extends StatelessWidget {
               child: Hero(
                 tag: accountHeroTag,
                 child: const AccountCard(
+                 // expanded: false,
 
               ),
               ),
@@ -51,7 +52,37 @@ class AccountDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold() ;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Account Details'),
+      ),
+      body: Padding(
+          padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Hero(
+              tag: accountHeroTag,
+              child: const AccountCard(
+               // expanded: true,
+              ),
+            ),
+            const SizedBox(height: 24),
+            const ListTile(
+              title: Text('Account Number'),
+              subtitle: Text('0123456789'),
+            ),
+            ListTile(
+              title: Text('Account Type'),
+              subtitle: Text('Saving Account'),
+            ),
+            ListTile(
+              title: Text('Account Status'),
+              subtitle: Text('Active'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
